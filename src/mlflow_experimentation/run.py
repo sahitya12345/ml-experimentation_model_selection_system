@@ -29,8 +29,8 @@ from mlflow_experimentation.evaluation import (
 from mlflow_experimentation.features import apply_feature_engineering
 from mlflow_experimentation.logging import setup_logging
 from mlflow_experimentation.models import create_model
-from mlflow_experimentation.training import build_pipeline, split_dataset
 from mlflow_experimentation.tracking import register_best_model, setup_mlflow
+from mlflow_experimentation.training import build_pipeline, split_dataset
 
 # Suppress the cloudpickle FutureWarning from MLflow's model serialization.
 # This is a known MLflow advisory, not a runtime issue.

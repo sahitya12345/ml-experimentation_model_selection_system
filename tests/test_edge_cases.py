@@ -8,7 +8,6 @@ import pytest
 from mlflow_experimentation.data import standardize_types, validate_schema
 from mlflow_experimentation.features import apply_feature_engineering
 from mlflow_experimentation.models import create_model
-
 from tests.sample_data import sample_dataframe
 
 

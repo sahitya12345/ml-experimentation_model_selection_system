@@ -5,7 +5,6 @@ from mlflow_experimentation.evaluation import compute_metrics
 from mlflow_experimentation.features import apply_feature_engineering
 from mlflow_experimentation.models import create_model
 from mlflow_experimentation.training import build_pipeline, split_dataset
-
 from tests.sample_data import sample_dataframe
 
 
