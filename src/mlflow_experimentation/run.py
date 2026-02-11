@@ -17,10 +17,6 @@ import mlflow
 import numpy as np
 import pandas as pd
 
-# Suppress the cloudpickle FutureWarning from MLflow's model serialization.
-# This is a known MLflow advisory, not a runtime issue.
-warnings.filterwarnings("ignore", message=".*pickle.*cloudpickle.*skops.*", category=FutureWarning)
-
 from mlflow_experimentation.config import load_settings
 from mlflow_experimentation.data import load_dataset, standardize_types, validate_schema
 from mlflow_experimentation.evaluation import (
@@ -35,6 +31,10 @@ from mlflow_experimentation.logging import setup_logging
 from mlflow_experimentation.models import create_model
 from mlflow_experimentation.training import build_pipeline, split_dataset
 from mlflow_experimentation.tracking import register_best_model, setup_mlflow
+
+# Suppress the cloudpickle FutureWarning from MLflow's model serialization.
+# This is a known MLflow advisory, not a runtime issue.
+warnings.filterwarnings("ignore", message=".*pickle.*cloudpickle.*skops.*", category=FutureWarning)
 
 
 METRIC_NAMES = ("accuracy", "precision", "recall", "f1")
@@ -149,7 +149,10 @@ def _log_summary_run(
     checksum: str,
 ) -> None:
     """Log a summary run aggregating metrics across all seeds."""
-    run_name = f"[summary] {model_name}|seeds={len(seed_metrics)}|features={settings.data.feature_set}"
+    run_name = (
+        f"[summary] {model_name}|seeds={len(seed_metrics)}|"
+        f"features={settings.data.feature_set}"
+    )
 
     with mlflow.start_run(run_name=run_name):
         mlflow.log_param("model_name", model_name)

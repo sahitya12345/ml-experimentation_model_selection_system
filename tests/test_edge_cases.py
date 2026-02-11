@@ -8,6 +8,7 @@ import pytest
 from mlflow_experimentation.data import standardize_types, validate_schema
 from mlflow_experimentation.features import apply_feature_engineering
 from mlflow_experimentation.models import create_model
+
 from tests.sample_data import sample_dataframe
 
 
@@ -68,7 +69,11 @@ class TestModelFactory:
             create_model("unknown_model", {}, 42)
 
     def test_logistic_regression_accepts_class_weight(self) -> None:
-        model = create_model("logistic_regression", {"max_iter": 100, "class_weight": "balanced"}, 42)
+        model = create_model(
+            "logistic_regression",
+            {"max_iter": 100, "class_weight": "balanced"},
+            42,
+        )
         assert model.class_weight == "balanced"
 
     def test_random_forest_accepts_class_weight(self) -> None:

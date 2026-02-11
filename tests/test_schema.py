@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from mlflow_experimentation.data import standardize_types, validate_schema
+
 from tests.sample_data import sample_dataframe
 
 

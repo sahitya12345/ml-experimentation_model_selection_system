@@ -4,13 +4,19 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")  # non-GUI backend; avoids tkinter "main thread" errors on Windows
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import ConfusionMatrixDisplay, precision_recall_curve, average_precision_score
-from sklearn.metrics import f1_score, precision_score, recall_score
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    average_precision_score,
+    f1_score,
+    precision_recall_curve,
+    precision_score,
+    recall_score,
+)
+
+plt.switch_backend("Agg")  # non-GUI backend; avoids tkinter "main thread" errors on Windows
 
 
 def save_confusion_matrix(y_true, y_pred, output_path: Path) -> Path:
@@ -25,7 +31,11 @@ def save_confusion_matrix(y_true, y_pred, output_path: Path) -> Path:
     return output_path
 
 
-def save_feature_importance(pipeline, output_dir: Path, top_n: int = 20) -> tuple[Path, Path] | None:
+def save_feature_importance(
+    pipeline,
+    output_dir: Path,
+    top_n: int = 20,
+) -> tuple[Path, Path] | None:
     """Extract feature importances from a fitted pipeline and save as CSV + PNG."""
     model = pipeline.named_steps.get("model")
     preprocessor = pipeline.named_steps.get("preprocess")
@@ -101,7 +111,14 @@ def save_threshold_sweep(
         prec = precision_score(y_true, y_pred_t, zero_division=0)
         rec = recall_score(y_true, y_pred_t, zero_division=0)
         f1 = f1_score(y_true, y_pred_t, zero_division=0)
-        records.append({"threshold": round(float(t), 3), "precision": prec, "recall": rec, "f1": f1})
+        records.append(
+            {
+                "threshold": round(float(t), 3),
+                "precision": prec,
+                "recall": rec,
+                "f1": f1,
+            }
+        )
 
     sweep_df = pd.DataFrame(records)
 
@@ -116,11 +133,41 @@ def save_threshold_sweep(
     best_f1 = sweep_df.loc[best_idx, "f1"]
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(sweep_df["threshold"], sweep_df["precision"], label="Precision", linewidth=2, color="#4CAF50")
-    ax.plot(sweep_df["threshold"], sweep_df["recall"], label="Recall", linewidth=2, color="#FF9800")
-    ax.plot(sweep_df["threshold"], sweep_df["f1"], label="F1", linewidth=2, color="#2196F3")
-    ax.axvline(x=best_t, linestyle="--", color="#9E9E9E", alpha=0.7, label=f"Best F1={best_f1:.3f} @ t={best_t:.2f}")
-    ax.axvline(x=0.5, linestyle=":", color="#E91E63", alpha=0.5, label="Default (t=0.50)")
+    ax.plot(
+        sweep_df["threshold"],
+        sweep_df["precision"],
+        label="Precision",
+        linewidth=2,
+        color="#4CAF50",
+    )
+    ax.plot(
+        sweep_df["threshold"],
+        sweep_df["recall"],
+        label="Recall",
+        linewidth=2,
+        color="#FF9800",
+    )
+    ax.plot(
+        sweep_df["threshold"],
+        sweep_df["f1"],
+        label="F1",
+        linewidth=2,
+        color="#2196F3",
+    )
+    ax.axvline(
+        x=best_t,
+        linestyle="--",
+        color="#9E9E9E",
+        alpha=0.7,
+        label=f"Best F1={best_f1:.3f} @ t={best_t:.2f}",
+    )
+    ax.axvline(
+        x=0.5,
+        linestyle=":",
+        color="#E91E63",
+        alpha=0.5,
+        label="Default (t=0.50)",
+    )
     ax.set_xlabel("Decision Threshold")
     ax.set_ylabel("Score")
     ax.set_title("Threshold Sweep: Precision / Recall / F1")
