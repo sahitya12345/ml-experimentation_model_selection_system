@@ -1,0 +1,35 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Test cache
+.pytest_cache/
+
+# MLflow artifacts and database
+mlruns/
+mlflow.db
+mlflow.db-journal
+
+# Dataset (downloaded locally)
+data/*.csv
+
+# IDE / AI assistant
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.egg-info/
+dist/
+build/
